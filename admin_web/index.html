@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TapBerkah Admin Dashboard (Mode DEMO)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- LOGIN OVERLAY ADMIN -->
+  <div id="adminLoginView" class="login-shell">
+    <div class="login-card">
+      <div class="brand-row">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+            <path d="M2 17l10 5 10-5"></path>
+            <path d="M2 12l10 5 10-5"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">TapBerkah Admin</div>
+          <div class="brand-sub">Panel Pengelola Sistem (Mode DEMO)</div>
+        </div>
+      </div>
+
+      <form id="adminLoginForm" class="stack-form">
+        <label class="field-label">
+          <span>Email / ID Admin</span>
+          <input type="text" id="loginAdminId" value="admin@tapberkah.demo" required />
+        </label>
+        <label class="field-label">
+          <span>Password Admin</span>
+          <input type="password" id="loginAdminPass" value="AdminDemo123!" required />
+        </label>
+        <button type="submit" id="btnAdminLogin" class="btn btn-primary btn-block">
+          Masuk ke Admin Dashboard
+        </button>
+      </form>
+      <p class="hint-note">
+        Kredensial Demo bawaan sudah terisi. Seluruh data berjalan di Mode DEMO dan siap dihubungkan ke Supabase.
+      </p>
+    </div>
+  </div>
+
+  <!-- MAIN ADMIN WORKSPACE -->
+  <div id="adminAppView" class="app-layout hidden">
+    <!-- SIDEBAR DESKTOP -->
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="brand-row">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v5l3 3"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">TapBerkah</div>
+            <span class="badge-demo">ADMIN DEMO</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="desktopNavList">
+        <button class="nav-item active" data-section="overview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+          <span>Statistik &amp; Grafik</span>
+        </button>
+        <button class="nav-item" data-section="users">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span>Pengguna</span>
+        </button>
+        <button class="nav-item" data-section="packages">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+          <span>5 Paket &amp; Misi</span>
+        </button>
+        <button class="nav-item" data-section="withdraws">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+          <span>Jadwal &amp; Withdraw</span>
+        </button>
+        <button class="nav-item" data-section="transactions">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          <span>Transaksi &amp; QRIS</span>
+        </button>
+        <button class="nav-item" data-section="charity">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <span>Event &amp; Tier Bonus</span>
+        </button>
+        <button class="nav-item" data-section="referral">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+          <span>Referral &amp; Info</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="btnOpenServerModal" class="btn btn-outline btn-block">Koneksi Server &amp; DB</button>
+        <button id="btnAdminLogout" class="btn btn-danger-soft btn-block">Keluar Admin</button>
+      </div>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <div class="main-column">
+      <header class="topbar">
+        <div>
+          <h1 id="pageHeading" class="page-title">Statistik &amp; Grafik Aplikasi</h1>
+          <p class="page-subtitle" id="connectionBadge">Domain: tapber.fmatour.com • DB: fmatourc_tapber</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="btnRefreshData" class="btn btn-outline btn-sm">Refresh Data</button>
+          <button id="btnExportCsv" class="btn btn-gold btn-sm">Ekspor CSV Transaksi</button>
+        </div>
+      </header>
+      <div class="pc-only-banner">
+        Panel Admin TapBerkah dioptimalkan khusus untuk pengelolaan dari layar PC / Laptop (minimal 1024px).
+      </div>
+
+      <main class="content-area">
+        <!-- SECTION: OVERVIEW & 6 GRAFIK -->
+        <section id="sec-overview" class="section-view">
+          <div id="kpiGrid" class="kpi-grid"></div>
+          <div id="chartsGrid" class="charts-grid"></div>
+        </section>
+
+        <!-- SECTION: PENGGUNA -->
+        <section id="sec-users" class="section-view hidden">
+          <div class="card">
+            <div class="card-head">
+              <h2>Manajemen Pengguna</h2>
+              <div class="toolbar">
+                <input type="search" id="userSearchInput" placeholder="Cari nama atau no HP..." />
+                <select id="userStatusFilter">
+                  <option value="all">Semua Status</option>
+                  <option value="active">Aktif</option>
+                  <option value="inactive">Nonaktif</option>
+                </select>
+                <button id="btnExportUsersCsv" class="btn btn-outline btn-sm">Ekspor CSV Pengguna</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Pengguna</th>
+                    <th>Paket</th>
+                    <th>Saldo Reward</th>
+                    <th>Referral</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody"></tbody>
+              </table>
+            </div>
+            <div id="usersPagination" class="pagination-bar"></div>
+          </div>
+        </section>
+
+        <!-- SECTION: 5 PAKET & TARGET MISI -->
+        <section id="sec-packages" class="section-view hidden">
+          <div class="card">
+            <div class="card-head">
+              <h2>Pengaturan 5 Paket, Reward Misi, Target Tap &amp; Masa Aktif</h2>
+            </div>
+            <div id="packagesGrid" class="packages-grid"></div>
+          </div>
+        </section>
+
+        <!-- SECTION: WITHDRAW & JADWAL -->
+        <section id="sec-withdraws" class="section-view hidden">
+          <div class="card mb-16">
+            <div class="card-head">
+              <h2>Aturan Jadwal &amp; Batas Penarikan</h2>
+            </div>
+            <form id="withdrawConfigForm" class="config-grid">
+              <label class="field-label">
+                <span>Minimal Penarikan (Rp)</span>
+                <input type="number" id="cfgMinWithdraw" min="1000" required />
+              </label>
+              <label class="field-label">
+                <span>Maksimal Penarikan (Rp)</span>
+                <input type="number" id="cfgMaxWithdraw" min="10000" required />
+              </label>
+              <label class="field-label">
+                <span>Jadwal Khusus Paket Diamond</span>
+                <select id="cfgDiamondDay">
+                  <option value="1">Senin (Bergantian)</option>
+                  <option value="2">Selasa (Bergantian)</option>
+                  <option value="3">Rabu (Bergantian)</option>
+                  <option value="4">Kamis (Bergantian)</option>
+                  <option value="5">Jumat (Prioritas Kerja)</option>
+                  <option value="queue">Sistem Antrean Kerja</option>
+                </select>
+              </label>
+              <div class="form-action-end">
+                <button type="submit" class="btn btn-primary">Simpan Aturan Withdraw</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Permintaan Penarikan Simulasi (Pending / Approved / Rejected / Completed)</h2>
+              <div class="toolbar">
+                <select id="withdrawStatusFilter">
+                  <option value="all">Semua Status</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Approved">Approved</option>
+                  <option value="Completed">Completed</option>
+                  <option value="Rejected">Rejected</option>
+                </select>
+                <button id="btnExportWithdrawsCsv" class="btn btn-outline btn-sm">Ekspor CSV Withdraw</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Kode</th>
+                    <th>Pengguna &amp; Paket</th>
+                    <th>Nominal</th>
+                    <th>Tujuan</th>
+                    <th>Status</th>
+                    <th>Kontrol Admin</th>
+                  </tr>
+                </thead>
+                <tbody id="withdrawTableBody"></tbody>
+              </table>
+            </div>
+            <div id="withdrawPagination" class="pagination-bar"></div>
+          </div>
+        </section>
+
+        <!-- SECTION: TRANSAKSI & QRIS -->
+        <section id="sec-transactions" class="section-view hidden">
+          <div class="card">
+            <div class="card-head">
+              <h2>Seluruh Transaksi &amp; Deposit QRIS Simulasi</h2>
+              <div class="toolbar">
+                <input type="search" id="txSearchInput" placeholder="Cari kode atau keterangan..." />
+                <select id="txCategoryFilter">
+                  <option value="all">Semua Kategori</option>
+                  <option value="deposit">Deposit QRIS</option>
+                  <option value="reward">Reward Misi</option>
+                  <option value="referral">Referral</option>
+                  <option value="withdraw">Penarikan</option>
+                  <option value="package">Paket</option>
+                  <option value="event">Event Simulasi</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Kode &amp; Waktu</th>
+                    <th>Pengguna</th>
+                    <th>Kategori</th>
+                    <th>Nominal</th>
+                    <th>Status</th>
+                    <th>Keterangan</th>
+                  </tr>
+                </thead>
+                <tbody id="txTableBody"></tbody>
+              </table>
+            </div>
+            <div id="txPagination" class="pagination-bar"></div>
+          </div>
+        </section>
+
+        <!-- SECTION: EVENT SIMULASI & TIER BONUS -->
+        <section id="sec-charity" class="section-view hidden">
+          <div class="card mb-16">
+            <div class="card-head">
+              <h2>Atur Persentase Keuntungan Simulasi Event (Berdasarkan Deposit)</h2>
+              <span class="badge-demo">Mode DEMO • Anggaran Promosi</span>
+            </div>
+            <form id="eventTierForm" class="config-grid">
+              <label class="field-label">
+                <span>Mingguan &ge; Rp50.000 (%)</span>
+                <input type="number" id="tierW1" min="0" max="100" step="0.5" required />
+              </label>
+              <label class="field-label">
+                <span>Mingguan &ge; Rp250.000 (%)</span>
+                <input type="number" id="tierW2" min="0" max="100" step="0.5" required />
+              </label>
+              <label class="field-label">
+                <span>Mingguan &ge; Rp1.000.000 (%)</span>
+                <input type="number" id="tierW3" min="0" max="100" step="0.5" required />
+              </label>
+              <div></div>
+              <label class="field-label">
+                <span>1 Bulan &ge; Rp50.000 (%)</span>
+                <input type="number" id="tierM1" min="0" max="100" step="0.5" required />
+              </label>
+              <label class="field-label">
+                <span>1 Bulan &ge; Rp250.000 (%)</span>
+                <input type="number" id="tierM2" min="0" max="100" step="0.5" required />
+              </label>
+              <label class="field-label">
+                <span>1 Bulan &ge; Rp1.000.000 (%)</span>
+                <input type="number" id="tierM3" min="0" max="100" step="0.5" required />
+              </label>
+              <div class="form-action-end">
+                <button type="submit" class="btn btn-primary">Simpan Persentase Event</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card mb-16">
+            <div class="card-head">
+              <h2>Buat Program Event Baru (Mingguan / 1 Bulan)</h2>
+            </div>
+            <form id="charityCreateForm" class="config-grid">
+              <label class="field-label">
+                <span>Nama Program Event</span>
+                <input type="text" id="newEvtTitle" placeholder="Contoh: Event Akselerasi 1 Bulan" required />
+              </label>
+              <label class="field-label">
+                <span>Periode Program</span>
+                <select id="newEvtPeriod">
+                  <option value="weekly">Mingguan (7 Hari)</option>
+                  <option value="monthly">1 Bulan (30 Hari)</option>
+                </select>
+              </label>
+              <label class="field-label">
+                <span>Minimal Deposit Event (Rp)</span>
+                <input type="number" id="newEvtTarget" value="50000" min="10000" required />
+              </label>
+              <label class="field-label">
+                <span>Keterangan Event</span>
+                <input type="text" id="newEvtPurpose" placeholder="Deskripsi skema simulasi event" required />
+              </label>
+              <div class="form-action-end">
+                <button type="submit" class="btn btn-primary">Tambah Program Event</button>
+              </div>
+            </form>
+          </div>
+          <div id="charityAdminGrid" class="packages-grid"></div>
+        </section>
+
+        <!-- SECTION: REFERRAL & PENGUMUMAN -->
+        <section id="sec-referral" class="section-view hidden">
+          <div class="two-col-grid">
+            <div class="card">
+              <div class="card-head">
+                <h2>Persentase Bonus Referral</h2>
+              </div>
+              <form id="referralConfigForm" class="stack-form">
+                <label class="field-label">
+                  <span>Persentase Bonus Promosi (%)</span>
+                  <input type="number" id="cfgReferralPercent" min="0" max="80" required />
+                </label>
+                <p class="hint-note">
+                  Sumber dana berasal dari anggaran promosi operator, bukan setoran pengguna lain. Non-berjenjang (1 tingkat).
+                </p>
+                <button type="submit" class="btn btn-primary">Simpan Persentase Referral</button>
+              </form>
+              <hr class="divider" />
+              <h3>Riwayat Bonus Referral</h3>
+              <div id="referralLedgerList" class="mini-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>Pengumuman Aplikasi</h2>
+              </div>
+              <form id="announcementForm" class="stack-form">
+                <label class="field-label">
+                  <span>Judul Pengumuman</span>
+                  <input type="text" id="annTitle" placeholder="Contoh: Pemeliharaan Sistem Demo" required />
+                </label>
+                <label class="field-label">
+                  <span>Isi Pengumuman</span>
+                  <textarea id="annBody" rows="3" placeholder="Tulis pesan untuk seluruh pengguna..." required></textarea>
+                </label>
+                <button type="submit" class="btn btn-primary">Terbitkan Pengumuman</button>
+              </form>
+              <hr class="divider" />
+              <div id="announcementsList" class="mini-list"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL KUSTOM -->
+  <div id="customModalBackdrop" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Judul Modal</h3>
+        <button id="modalCloseBtn" class="btn-icon" aria-label="Tutup">&times;</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
